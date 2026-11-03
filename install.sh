@@ -31,6 +31,9 @@ bash "$CURRENT_DIR/tools.sh"
 echo "running apps/installer.sh"
 bash "$CURRENT_DIR/apps/installer.sh" "${CURRENT_DIR}/apps"
 
+echo "running install scripts"
+bash "$CURRENT_DIR/scripts/install-docker.sh"
+
 echo "running alias.sh"
 bash "$CURRENT_DIR/alias.sh"
 
