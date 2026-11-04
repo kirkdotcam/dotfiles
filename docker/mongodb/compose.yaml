@@ -4,19 +4,17 @@ services:
   mongodb:
     image: mongodb/mongodb-atlas-local:latest
     hostname: mongodb
-    restart: unless-stopped
+    restart: "no"
 
     ports:
       - "127.0.0.1:27017:27017"
 
-    environment:
-      MONGODB_INITDB_ROOT_USERNAME: admin
-      MONGODB_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
-
     volumes:
-      - data:/data/db
-      - config:/data/configdb
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+      - mongodb-search:/data/mongot
 
 volumes:
-  data:
-  config:
+  mongodb-data:
+  mongodb-config:
+  mongodb-search:

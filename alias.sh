@@ -35,3 +35,18 @@ function z() {
 function gi() { 
   curl -sL https://www.toptal.com/developers/gitignore/api/$@ ;
 }
+
+## docker shortcuts
+
+dc() {
+  local service="$1"
+  shift
+  
+  local dir="$HOME/.config/dotfiles/docker/$service"
+
+  sudo docker compose \
+    --project-directory "$dir" \
+    --env-file "$dir/.env" \
+    -f "$dir/compose.yaml" \
+    "$@"
+}
