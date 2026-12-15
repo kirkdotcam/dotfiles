@@ -55,6 +55,9 @@ else
 
   export EDITOR="nvim";
 
+  export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border"
+  
+  command -v fzf >/dev/null 2>&1 && { eval "$(fzf --bash)" 2>/dev/null || [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash; }
 
   #kirkdotcam endconfig#
 EOF
